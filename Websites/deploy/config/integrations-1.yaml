@@ -1,0 +1,18 @@
+# Downstream and upstream integrations.
+integrations:
+  quota_api:
+    url: http://quota-api.kube-platform.svc.cluster.local:8080/api/v1/runs
+  corporate_service:
+    target: sftp://xfer-eu.bank.internal/outbound/corporate-service-fr/
+  metrics_relay:
+    url: http://metrics-relay.observability.svc.cluster.local:8080/push
+  regzbot_api:
+    service: regzbot-api
+    namespace: kernel-ci
+    port: 8080
+  kafka:
+    bootstrap: kafka-bootstrap.shared.bank.internal:9093
+  images:
+    registry: registry.platform.bank.internal
+datasource:
+  url: jdbc:postgresql://safari-ci-db.safari-ci.svc.cluster.local:5432/safari_ci

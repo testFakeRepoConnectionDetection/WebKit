@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: perf-bots
+  namespace: safari-ci
+  labels:
+    app: perf-bots
+spec:
+  selector:
+    app: perf-bots
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

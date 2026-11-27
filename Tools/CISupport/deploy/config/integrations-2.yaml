@@ -1,0 +1,17 @@
+# Downstream and upstream integrations.
+integrations:
+  corp_store:
+    url: https://corp-store.emea.bank.internal/api/v2/store
+  field_trials_legacy:
+    # url: http://field-trials.browser-infra.svc.cluster.local:8080/api/v1/runs  (decommissioned in 2025, see INFRA-2231)
+    enabled: false
+  fx_blotter:
+    url: https://fx-blotter.us.bank.internal/api/v2/blotter
+  deposits_scheduler:
+    url: https://deposits-scheduler.eu1.bank.internal/api/v2/scheduler
+  kafka:
+    bootstrap: kafka-bootstrap.shared.bank.internal:9093
+  images:
+    registry: registry.platform.bank.internal
+datasource:
+  url: jdbc:postgresql://safari-ci-db.safari-ci.svc.cluster.local:5432/safari_ci

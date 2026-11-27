@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: safari-tp-feed
+  namespace: safari-ci
+  labels:
+    app: safari-tp-feed
+spec:
+  selector:
+    app: safari-tp-feed
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: safari-tp-feed
+  namespace: safari-ci
+spec:
+  rules:
+    - host: safari-tp-feed.ap.bank.internal
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: safari-tp-feed
+                port:
+                  number: 8080

@@ -1,0 +1,8 @@
+# jsc-stress-runs service settings
+jsc_stress_runs:
+  mq:
+    listener:
+      queue: SAFARI_CI.JSC_STRESS_RUNS.REQUEST
+      concurrency: 4
+  datasource:
+    url: jdbc:postgresql://safari-ci-db.safari-ci.svc.cluster.local:5432/safari_ci
